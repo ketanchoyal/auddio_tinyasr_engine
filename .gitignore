@@ -1,0 +1,8 @@
+native/build/
+native/third_party/
+ios/Frameworks/
+macos/Frameworks/
+android/src/main/jniLibs/
+.dart_tool/
+build/
+pubspec.lock

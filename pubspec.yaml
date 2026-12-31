@@ -1,0 +1,34 @@
+name: auddio_tinyasr_engine
+description: >-
+  On-device TinyASR (dkaraush/tinyasr) FFI engine for Auddio chapter
+  transcription on Android and iOS. Loads a prebuilt libauddio_tinyasr native
+  library (ARM64 i8mm/dotprod/NEON) via dart:ffi.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.1.0
+  meta: ^1.15.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  # ffiPlugin with no pluginClass is intentional: native lib is loaded via
+  # DynamicLibrary.open, not a MethodChannel.
+  plugin:
+    platforms:
+      ios:
+        ffiPlugin: true
+      macos:
+        ffiPlugin: true
+      android:
+        ffiPlugin: true
