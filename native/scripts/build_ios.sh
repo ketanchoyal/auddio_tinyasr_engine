@@ -50,8 +50,10 @@ build_slice "device" "iphoneos" "arm64" \
 build_slice "simulator" "iphonesimulator" "arm64;x86_64" \
   "${SIM_STATIC_DIR}/libtinyasr.a"
 
-nm -gU "${BUILD_ROOT}/device/Release-iphoneos/auddio_tinyasr.framework/auddio_tinyasr" | grep -q "tinyasr_file_next"
-nm -gU "${BUILD_ROOT}/device/Release-iphoneos/auddio_tinyasr.framework/auddio_tinyasr" | grep -q "ata_configure_platform_threads"
+# Avoid `grep -q` with `set -o pipefail`: closing the pipe early sends SIGPIPE to nm.
+IOS_SYMS="$(nm -gU "${BUILD_ROOT}/device/Release-iphoneos/auddio_tinyasr.framework/auddio_tinyasr")"
+grep -w "_tinyasr_file_next" <<< "${IOS_SYMS}" >/dev/null
+grep -w "_ata_configure_platform_threads" <<< "${IOS_SYMS}" >/dev/null
 
 rm -rf "${OUT_DIR}/ios/auddio_tinyasr.xcframework"
 mkdir -p "${OUT_DIR}/ios"

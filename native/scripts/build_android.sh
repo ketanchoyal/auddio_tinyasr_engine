@@ -65,8 +65,11 @@ build_abi() {
 
   mkdir -p "${OUT_DIR}/${abi}"
   cp "${dir}/libauddio_tinyasr.so" "${OUT_DIR}/${abi}/libauddio_tinyasr.so"
-  "${TOOLCHAIN_BIN}/llvm-nm" -D --defined-only "${OUT_DIR}/${abi}/libauddio_tinyasr.so" | grep -q "tinyasr_file_next"
-  "${TOOLCHAIN_BIN}/llvm-nm" -D --defined-only "${OUT_DIR}/${abi}/libauddio_tinyasr.so" | grep -q "ata_configure_platform_threads"
+  # Avoid `grep -q` with `set -o pipefail`: closing the pipe early sends SIGPIPE to llvm-nm.
+  local syms
+  syms="$("${TOOLCHAIN_BIN}/llvm-nm" -D --defined-only "${OUT_DIR}/${abi}/libauddio_tinyasr.so")"
+  grep -w "tinyasr_file_next" <<< "${syms}" >/dev/null
+  grep -w "ata_configure_platform_threads" <<< "${syms}" >/dev/null
 }
 
 build_abi "arm64-v8a" "aarch64-linux-android" "aarch64-linux-android"
